@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=c817de2b-91c7-45c3-aedf-df38b786e4e7
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>NIO_G</title>
+        <meta property="og:title" content="NIO_G — Bibliothèque">
+        <meta property="og:description" content="Les livres, poèmes et essais de NIO_G le visionnaire obstiné.">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://nio-g-inspiration.netlify.app/">
+        <meta property="og:site_name" content="NIO_G — Bibliothèque">
+        <meta name="description" content="Les livres, poèmes et essais de NIO_G le visionnaire obstiné.">
+        <meta property="og:image" content="https://nio-g-inspiration.netlify.app/lien-1200.png?v=1">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:type" content="image/png">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:image" content="https://nio-g-inspiration.netlify.app/lien-1200.png?v=1">
+        <link rel="manifest" href="manifest.webmanifest">
+        <meta name="theme-color" content="#0f1b3d">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="apple-mobile-web-app-title" content="NIO_G — Bibliothèque">
+        <style id="splashcss">
+            #splash {
+                animation: spx 0s 12s forwards;
+                position: fixed;
+                inset: 0;
+                z-index: 99999;
+                background: radial-gradient(circle at 50% 40%,#3a0a05,#0f1b3d);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 22px;
+                transition: opacity .5s
+            }
+
+            #splash.out {
+                opacity: 0;
+                pointer-events: none
+            }
+
+            #splash img {
+                width: min(62vw,260px);
+                height: auto;
+                border-radius: 50%;
+                box-shadow: 0 0 0 4px #d4a01755,0 10px 40px #0008;
+                animation: spl 1.6s ease-in-out infinite
+            }
+
+            #splash i {
+                display: block;
+                width: 46px;
+                height: 5px;
+                border-radius: 5px;
+                background: #fff3;
+                overflow: hidden;
+                position: relative
+            }
+
+            #splash i:after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                width: 40%;
+                background: #d4a017;
+                border-radius: 5px;
+                animation: spb 1.1s linear infinite
+            }
+
+            @keyframes spx {
+                to {
+                    opacity: 0;
+                    visibility: hidden;
+                    pointer-events: none
+                }
+            }
+
+            @keyframes spl {
+                50% {
+                    transform: scale(1.045)
+                }
+            }
+
+            @keyframes spb {
+                from {
+                    left: -40%
+                }
+
+                to {
+                    left: 100%
+                }
+            }
+        </style>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css?v=22">
+    </head>
+    <body>
+        <div id="splash">
+            <img src="icon-512.png" alt="">
+            <i></i>
+        </div>
+        <header>
+            <a class="brand" href="#top">
+                <img id="logo" alt="" onerror="this.style.display='none'">
+                <div>
+                    <b id="t1"></b>
+                    <i id="t2"></i>
+                </div>
+            </a>
+            <button class="ghost" onclick="menu()">Menu</button>
+        </header>
+        <main id="top">
+            <section class="hero">
+                <img id="logo2" class="lg" alt="" onerror="this.style.display='none'">
+                <h1 id="h1"></h1>
+                <p id="hp"></p>
+                <div class="row">
+                    <button class="btn" onclick="readFirst()">Commencer à lire</button>
+                    <a class="btn ghost" href="#lib">Voir les livres</a>
+                </div>
+                <div class="tilt" id="tilt"></div>
+            </section>
+            <section id="news"></section>
+            <section id="lib" class="pad">
+                <h2>La bibliothèque</h2>
+                <p class="mut">Touchez un livre pour voir ses détails, puis commencez à lire.</p>
+                <div class="grid" id="grid"></div>
+            </section>
+            <section id="slib" class="pad white"></section>
+            <section id="snouv" class="pad"></section>
+            <section id="poems" class="pad"></section>
+            <section id="recs" class="pad white"></section>
+            <section id="essays" class="pad"></section>
+            <section id="partners" class="pad white"></section>
+            <section id="shop" class="pad"></section>
+            <section id="custom" class="pad"></section>
+            <section id="author" class="pad"></section>
+            <section id="links" class="pad dark"></section>
+        </main>
+        <footer>
+            <span id="copy"></span>
+            <button class="ghost" onclick="shareSite()">Partager le site</button>
+            <a id="adm" class="hide" href="#">Administration</a>
+        </footer>
+        <div id="tv" class="hide"></div>
+        <button class="fab" onclick="assistant()">Assistant</button>
+        <div id="modal" class="ov hide">
+            <div class="box" id="mbox"></div>
+        </div>
+        <div id="reader" class="hide">
+            <div class="rh">
+                <button class="ghost" onclick="closeR()">Fermer</button>
+                <div>
+                    <b id="rt"></b>
+                    <br>
+                    <small id="rc"></small>
+                </div>
+            </div>
+            <div class="rh2">
+                <button class="ghost" onclick="chaps()">Chapitres</button>
+                <button class="ghost" onclick="fs(-2)">A−</button>
+                <button class="ghost" onclick="fs(2)">A+</button>
+                <button class="ghost" onclick="night()">Nuit</button>
+                <button class="ghost" onclick="assistant()">Assistant</button>
+            </div>
+            <div class="rf">
+                <button class="ghost" id="pb" onclick="pg(-1)">← Précédent</button>
+                <span id="pn"></span>
+                <button class="ghost" id="pf" onclick="pg(1)">Suivant →</button>
+            </div>
+            <div class="bar" id="bar"></div>
+            <div class="hint">Glissez la page avec le doigt, comme un vrai livre</div>
+            <div class="stage" id="stage">
+                <div class="paper" id="pp"></div>
+                <div class="paper hide" id="pp2"></div>
+            </div>
+        </div>
+        <script src="config.js?v=22"></script>
+        <script src="data.js?v=22"></script>
+        <script src="store.js?v=22"></script>
+        <script src="preview.js?v=22"></script>
+        <script src="admin.js?v=22"></script>
+        <script src="app.js?v=22"></script>
+        <script src="extra.js?v=22"></script>
+        <script src="social.js?v=22"></script>
+        <script src="texte.js?v=22"></script>
+        <script src="lecture.js?v=22"></script>
+        <script src="commentaires.js?v=22"></script>
+        <script src="protect.js?v=22"></script>
+        <script src="compte.js?v=22"></script>
+        <script src="pdf.js?v=22"></script>
+        <script src="nouvelle.js?v=22"></script>
+        <script src="accueil.js?v=22"></script>
+        <script src="papye.js?v=22"></script>
+        <script src="contact.js?v=22"></script>
+        <script src="theme.js?v=22"></script>
+        <script src="video.js?v=23"></script>
+        <script src="pwa.js"></script>
+        <script src="securite.js?v=22"></script>
+    </body>
+          </html>
+          
