@@ -2,7 +2,7 @@
 /* Garde de domaine : ce site ne fonctionne que sur les adresses officielles.
    Sur une copie, il signale l'intrusion à l'administrateur et n'affiche plus aucune donnée. */
 (function() {
-    var OK = ['livre-nio-gvisionnaireobstineinspirat.netlify.app', 'nio-g-inspiration.netlify.app', 'univers-des-inspirations.netlify.app''dope17936.github.io/Site-Mranonymous-', 'localhost', '127.0.0.1']
+    var OK = ['livre-nio-gvisionnaireobstineinspirat.netlify.app', 'nio-g-inspiration.netlify.app', 'univers-des-inspirations.netlify.app', 'dope17936.github.io/Site-Mranonymous-/', 'localhost', '127.0.0.1']
       , h = location.hostname.toLowerCase();
     window.__nf = window.fetch;
     if (OK.indexOf(h) > -1 || /(^|--)(livre-nio-gvisionnaireobstineinspirat|nio-g-inspiration|univers-des-inspirations)\.netlify\.app$/.test(h) || location.protocol === 'file:')
